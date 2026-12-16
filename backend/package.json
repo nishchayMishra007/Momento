@@ -5,7 +5,11 @@
   "main": "server.js",
   "scripts": {
     "dev": "nodemon server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "db:migrate": "dbmate --env-file ../.env --migrations-dir db/migrations up",
+    "db:rollback": "dbmate --env-file ../.env --migrations-dir db/migrations rollback",
+    "db:status": "dbmate --env-file ../.env --migrations-dir db/migrations status",
+    "db:new": "dbmate --env-file ../.env --migrations-dir db/migrations new"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +24,7 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "dbmate": "^2.32.0",
     "nodemon": "^3.1.14"
   }
 }
